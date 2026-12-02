@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sacola | Lavella Joias</title>
+  <link rel="stylesheet" href="{% static 'loja/style.css' %}">
+</head>
+<body>
+  <div class="topbar"><span>🚚 Frete grátis para todo o Brasil ✦</span><span>Joias que realçam o seu brilho ✦</span><span>🔒 Pagamento seguro</span></div>
+  <header><nav class="nav">
+    <a class="logo" href="{% url 'inicio' %}"><img src="{% static 'loja/img/logo.png' %}" alt="Lavella Joias"></a>
+    <div class="menu"><a href="{% url 'inicio' %}">Início</a><a href="{% url 'catalogo' %}">Loja</a><a href="{% url 'inicio' %}#sobre">Sobre nós</a></div>
+    <div class="actions"><a class="icon-btn" href="{% url 'carrinho' %}" aria-label="Sacola">🛍</a></div>
+  </nav></header>
+  <main>
+    <section class="panel">
+      <h1 class="section-title">Sua Sacola</h1>
+      {% if items %}
+      <div class="summary">
+        {% for item in items %}
+        <div class="summary-row cart-item">
+          <div class="cart-item-details">
+            <img src="{% static 'loja/img/' %}{{ item.image }}" alt="">
+            <span>{{ item.name }} × {{ item.quantity }}<small>R$ {{ item.unit_price }} cada</small></span>
+          </div>
+          <strong>R$ {{ item.line_total }}</strong>
+          <div class="cart-item-actions">
+            <form method="post" action="{% url 'carrinho' %}">
+              {% csrf_token %}
+              <input type="hidden" name="product_id" value="{{ item.id }}">
+              <button class="btn light" type="submit" name="action" value="add" aria-label="Adicionar mais {{ item.name }}">+</button>
+            </form>
+            <form method="post" action="{% url 'carrinho' %}">
+              {% csrf_token %}
+              <input type="hidden" name="product_id" value="{{ item.id }}">
+              <button class="btn light" type="submit" name="action" value="remove">Excluir</button>
+            </form>
+          </div>
+        </div>
+        {% endfor %}
+        <div class="summary-row"><span>Subtotal</span><strong>R$ {{ subtotal }}</strong></div>
+        <div class="summary-row"><span>Frete</span><strong class="success">Grátis</strong></div>
+        <div class="summary-row total"><span>Total</span><strong>R$ {{ subtotal }}</strong></div>
+      </div>
+      <p class="info">ⓘ Frete grátis para todo o Brasil.</p>
+      <a class="btn" href="{% url 'checkout' %}">Ir para o checkout →</a>
+      {% else %}
+      <p>Sua sacola está vazia.</p>
+      {% endif %}
+      <a class="btn light" href="{% url 'catalogo' %}">Continuar comprando</a>
+    </section>
+  </main>
+  <footer id="contato"><div class="footer-grid"><div><div class="footer-logo">Lavella</div><p class="muted">Beleza, elegância e sofisticação em cada detalhe.</p></div><div class="footer-links"><strong>Atendimento</strong><a href="{% url 'inicio' %}">Início</a><a href="{% url 'catalogo' %}">Catálogo</a><a href="{% url 'carrinho' %}">Sacola</a></div></div></footer>
+</body>
+</html>

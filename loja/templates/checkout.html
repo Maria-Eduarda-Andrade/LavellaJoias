@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Lavella Joias</title>
+  <link rel="stylesheet" href="{% static 'loja/style.css' %}">
+</head>
+<body>
+  <div class="topbar"><span>🚚 Frete grátis para todo o Brasil ✦</span><span>Joias que realçam o seu brilho ✦</span><span>🔒 Pagamento seguro</span></div>
+  <header><nav class="nav">
+    <a class="logo" href="{% url 'inicio' %}"><img src="{% static 'loja/img/logo.png' %}" alt="Lavella Joias"></a>
+    <div class="menu"><a href="{% url 'inicio' %}">Início</a><a href="{% url 'catalogo' %}">Loja</a><a href="{% url 'inicio' %}#sobre">Sobre nós</a></div>
+    <div class="actions"><a class="icon-btn" href="{% url 'carrinho' %}" aria-label="Sacola">🛍</a></div>
+  </nav></header>
+  <main>
+    <section class="panel">
+      <h1 class="section-title">Checkout</h1>
+      <p class="info">Checkout demonstrativo. Não informe dados reais de cartão; nenhum pagamento será processado.</p>
+      {% if has_items %}
+      <form action="{% url 'checkout' %}" method="post">
+        {% csrf_token %}
+        <div class="form-grid">
+          <div class="full"><label for="pagamento">Forma de pagamento</label><select id="pagamento" name="pagamento" required><option value="credito">Cartão de crédito</option><option value="pix">PIX</option><option value="debito">Cartão de débito</option></select></div>
+          <div class="full card-fields"><label for="cartao">Número do cartão</label><input id="cartao" inputmode="numeric" placeholder="0000 0000 0000 0000" required autocomplete="off"></div>
+          <div class="card-fields"><label for="validade">Validade</label><input id="validade" placeholder="MM/AA" required autocomplete="off"></div>
+          <div class="card-fields"><label for="cvv">CVV</label><input id="cvv" inputmode="numeric" placeholder="000" required autocomplete="off"></div>
+          <div id="parcelas-field"><label for="parcelas">Parcelas</label><select id="parcelas"><option>1x sem juros</option><option>2x sem juros</option><option>3x sem juros</option></select></div>
+        </div>
+        <div class="summary">
+          <div class="summary-row"><span>Produtos</span><strong>R$ {{ subtotal }}</strong></div>
+          <div class="summary-row"><span>Frete</span><strong class="success">Grátis</strong></div>
+          <div class="summary-row total"><span>Total</span><strong>R$ {{ subtotal }}</strong></div>
+        </div>
+        <button class="btn" type="submit">Finalizar compra ✦</button>
+      </form>
+      {% else %}
+      <p>Sua sacola está vazia. Adicione produtos antes de finalizar a compra.</p>
+      <a class="btn" href="{% url 'catalogo' %}">Ver catálogo</a>
+      {% endif %}
+    </section>
+  </main>
+  <script>
+    const paymentSelect = document.getElementById('pagamento');
+    const cardFields = document.querySelectorAll('.card-fields');
+    const installmentsField = document.getElementById('parcelas-field');
+
+    if (paymentSelect) {
+      function updatePaymentFields() {
+        const isPix = paymentSelect.value === 'pix';
+        cardFields.forEach((field) => {
+          field.hidden = isPix;
+          field.querySelector('input').required = !isPix;
+        });
+        installmentsField.hidden = isPix || paymentSelect.value !== 'credito';
+      }
+
+      paymentSelect.addEventListener('change', updatePaymentFields);
+      updatePaymentFields();
+    }
+  </script>
+</body>
+</html>

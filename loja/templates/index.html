@@ -1,0 +1,105 @@
+<!DOCTYPE html> <!-- Declara que o documento usa HTML5. -->
+{% load static %}
+<html lang="pt-BR"> <!-- Define o idioma da página como português do Brasil. -->
+<head> <!-- Inicia os metadados da página. -->
+  <meta charset="UTF-8"> <!-- Permite acentuação e caracteres especiais. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Faz o layout funcionar em celulares. -->
+  <title>Início | Lavella Joias</title> <!-- Define o título exibido na aba do navegador. -->
+  <link rel="stylesheet" href="{% static 'loja/style.css' %}"> <!-- Conecta a folha de estilos externa. -->
+</head> <!-- Fecha os metadados. -->
+<body> <!-- Inicia o conteúdo visível. -->
+<div class="topbar"> <!-- Cria a barra promocional superior. -->
+  <span>🚚 Frete grátis para todo o Brasil ✦</span> <!-- Exibe a primeira mensagem promocional. -->
+  <span>Joias que realçam o seu brilho ✦</span> <!-- Exibe a segunda mensagem promocional. -->
+  <span>🔒 Pagamento seguro</span> <!-- Exibe a mensagem de segurança. -->
+</div> <!-- Fecha a barra promocional. -->
+<header> <!-- Inicia o cabeçalho fixo. -->
+<!-- Cria a estrutura de navegação comum a todas as páginas. -->
+<nav class="nav"> <!-- Agrupa logo, menu e ações. -->
+  <a class="logo" href="{% url 'inicio' %}"><img src="{% static 'loja/img/logo.png' %}" alt="Lavella Joias"> <!-- Exibe o logotipo real da referência. --></a> <!-- Mantém a marca clicável e ligada à página inicial. --> <!-- Exibe a marca e leva à página inicial. -->
+  <div class="menu"> <!-- Agrupa os links principais do e-commerce. -->
+    <a class="active" href="{% url 'inicio' %}">Início</a> <!-- Link para a home. -->
+    <a class="" href="{% url 'catalogo' %}">Loja</a> <!-- Link para o catálogo. -->
+    <a href="{% url 'catalogo' %}">Categorias⌄</a> <!-- Link para as categorias de joias. -->
+    <a href="{% url 'inicio' %}#sobre">Sobre nós</a> <!-- Link para a seção institucional. -->
+    <a href="#contato">Contato</a> <!-- Rola até os contatos no rodapé. -->
+  </div> <!-- Fecha o menu. -->
+  <div class="actions"> <!-- Agrupa ações rápidas do usuário. -->
+    <a class="icon-btn" href="{% url 'catalogo' %}" aria-label="Pesquisar">⌕</a> <!-- Simula o botão de pesquisa com navegação para a loja. -->
+    <a class="icon-btn" href="cadastro.html" aria-label="Minha conta">♙</a> <!-- Leva ao cadastro e área do cliente. -->
+    <a class="icon-btn" href="{% url 'carrinho' %}" aria-label="Sacola">🛍 <span class="badge">{{ item_count }}</span></a> <!-- Mostra a quantidade real de itens da sacola. -->
+  </div> <!-- Fecha as ações. -->
+</nav> <!-- Fecha a navegação. -->
+</header> <!-- Fecha o cabeçalho. -->
+<main> <!-- Inicia o conteúdo principal da página inicial. -->
+<section class="hero"> <!-- Cria o banner principal inspirado na imagem de referência. -->
+  <div> <!-- Inicia o bloco textual do hero. -->
+    <h2>Bem-vinda à</h2> <!-- Exibe a chamada de boas-vindas. -->
+    <h1>Lavella</h1> <!-- Exibe o nome da marca com a fonte de destaque. -->
+    <h2>Joias</h2> <!-- Exibe a categoria principal da marca. -->
+    <p>Beleza, elegância e sofisticação em cada detalhe.</p> <!-- Exibe o slogan da loja. -->
+    <a class="btn" href="{% url 'catalogo' %}">Explorar coleção →</a> <!-- Leva o usuário ao catálogo. -->
+  </div> <!-- Fecha o bloco textual. -->
+  <div class="hero-visual" aria-label="Modelo usando joias Lavella"><img src="{% static 'loja/img/hero-modelo.png' %}" alt="Modelo usando joias douradas da Lavella"> <!-- Exibe a imagem principal inspirada na referência. --></div> <!-- Cria uma composição visual com CSS. -->
+</section> <!-- Fecha o hero. -->
+<section class="benefits" aria-label="Benefícios da loja"> <!-- Cria a faixa de benefícios. -->
+  <div class="benefit">◇ <span>Produtos de qualidade</span></div> <!-- Exibe o primeiro benefício. -->
+  <div class="benefit">♡ <span>Compra segura</span></div> <!-- Exibe o segundo benefício. -->
+  <div class="benefit">🚚 <span>Frete grátis</span></div> <!-- Exibe o terceiro benefício. -->
+  <div class="benefit">♡ <span>Atendimento especial</span></div> <!-- Exibe o quarto benefício. -->
+</section> <!-- Fecha a faixa de benefícios. -->
+<section class="section"> <!-- Inicia a seção de categorias. -->
+  <h2 class="section-title">Categorias ✦</h2> <!-- Exibe o título da seção. -->
+  <div class="categories"> <!-- Cria a grade de categorias. -->
+    <a class="category" href="{% url 'catalogo' %}"><div class="category-circle"><img src="{% static 'loja/img/categoria-colares.png' %}" alt="Colares Lavella"> <!-- Exibe a imagem da categoria de colares. --></div><span>Colares</span></a> <!-- Cria a categoria de colares. -->
+    <a class="category" href="{% url 'catalogo' %}"><div class="category-circle"><img src="{% static 'loja/img/categoria-brincos.png' %}" alt="Brincos Lavella"> <!-- Exibe a imagem da categoria de brincos. --></div><span>Brincos</span></a> <!-- Cria a categoria de brincos. -->
+    <a class="category" href="{% url 'catalogo' %}"><div class="category-circle"><img src="{% static 'loja/img/categoria-aneis.png' %}" alt="Anéis Lavella"> <!-- Exibe a imagem da categoria de anéis. --></div><span>Anéis</span></a> <!-- Cria a categoria de anéis. -->
+    <a class="category" href="{% url 'catalogo' %}"><div class="category-circle"><img src="{% static 'loja/img/categoria-pulseiras.png' %}" alt="Pulseiras Lavella"> <!-- Exibe a imagem da categoria de pulseiras. --></div><span>Pulseiras</span></a> <!-- Cria a categoria de pulseiras. -->
+    <a class="category" href="{% url 'catalogo' %}"><div class="category-circle"><img src="{% static 'loja/img/categoria-pingentes.png' %}" alt="Pingentes Lavella"> <!-- Exibe a imagem da categoria de pingentes. --></div><span>Pingentes</span></a> <!-- Cria a categoria de pingentes. -->
+  </div> <!-- Fecha a grade de categorias. -->
+</section> <!-- Fecha a seção de categorias. -->
+<section class="section"> <!-- Inicia a seção de produtos em destaque. -->
+  <h2 class="section-title">Produtos em destaque ✦</h2> <!-- Exibe o título da seção. -->
+  <div class="products"> <!-- Cria a grade de produtos. -->
+    <article class="card"><div class="product-art"><img src="{% static 'loja/img/colar-ponto-luz.png' %}" alt="Colar Ponto de Luz"></div><div class="card-body"><h3>Colar Ponto de Luz</h3><span class="price">R$ 69,90</span><form method="post" action="{% url 'carrinho' %}">{% csrf_token %}<input type="hidden" name="product_id" value="colar-ponto-luz"><button class="btn" type="submit" name="action" value="add">Adicionar à sacola</button></form></div></article>
+    <article class="card"><div class="product-art"><img src="{% static 'loja/img/brinco-laco.png' %}" alt="Brinco Laço Delicado"></div><div class="card-body"><h3>Brinco Laço Delicado</h3><span class="price">R$ 49,90</span><form method="post" action="{% url 'carrinho' %}">{% csrf_token %}<input type="hidden" name="product_id" value="brinco-laco"><button class="btn" type="submit" name="action" value="add">Adicionar à sacola</button></form></div></article>
+    <article class="card"><div class="product-art"><img src="{% static 'loja/img/anel-solitario.png' %}" alt="Anel Solitário Elegante"></div><div class="card-body"><h3>Anel Solitário Elegante</h3><span class="price">R$ 79,90</span><form method="post" action="{% url 'carrinho' %}">{% csrf_token %}<input type="hidden" name="product_id" value="anel-solitario"><button class="btn" type="submit" name="action" value="add">Adicionar à sacola</button></form></div></article>
+    <article class="card"><div class="product-art"><img src="{% static 'loja/img/pulseira-brilhante.png' %}" alt="Pulseira Brilhante"></div><div class="card-body"><h3>Pulseira Brilhante</h3><span class="price">R$ 69,90</span><form method="post" action="{% url 'carrinho' %}">{% csrf_token %}<input type="hidden" name="product_id" value="pulseira-brilhante"><button class="btn" type="submit" name="action" value="add">Adicionar à sacola</button></form></div></article>
+  </div> <!-- Fecha a grade de produtos. -->
+</section> <!-- Fecha a seção de produtos. -->
+<section class="section" id="sobre"> <!-- Inicia a seção institucional. -->
+  <div class="panel"> <!-- Cria o painel de apresentação. -->
+    <h2 class="section-title">Sobre a Lavella</h2> <!-- Exibe o título institucional. -->
+    <p>✨ Lavella Joias – Sua beleza merece esse brilho! 💜
+
+Descubra o encanto de cada detalhe com a Lavella! Uma loja feita para quem ama elegância, sofisticação e estilo. Encontre joias que valorizam sua personalidade e tornam cada momento ainda mais especial.
+
+Porque você não precisa de uma ocasião especial para brilhar. Seu brilho é a nossa inspiração! ✨
+
+💜 Lavella Joias — Elegância em cada detalhe.</p> <!-- Apresenta a proposta da marca. -->
+  </div> <!-- Fecha o painel institucional. -->
+</section> <!-- Fecha a seção institucional. -->
+</main> <!-- Fecha o conteúdo principal. -->
+<footer id="contato"> <!-- Inicia o rodapé da loja. -->
+  <div class="footer-grid"> <!-- Organiza as informações do rodapé. -->
+    <div> <!-- Inicia o bloco da marca. -->
+      <div class="footer-logo">Lavella</div> <!-- Exibe a marca no rodapé. -->
+      <div>JOIAS</div> <!-- Exibe o complemento da marca. -->
+      <p class="muted">Beleza, elegância e sofisticação em cada detalhe.</p> <!-- Apresenta a proposta da loja. -->
+    </div> <!-- Fecha o bloco da marca. -->
+    <div class="footer-links"> <!-- Inicia os links úteis. -->
+      <strong>Atendimento</strong> <!-- Cria o título do bloco. -->
+      <a href="{% url 'inicio' %}">Início</a> <!-- Link para a home. -->
+      <a href="{% url 'catalogo' %}">Catálogo</a> <!-- Link para o catálogo. -->
+      <a href="{% url 'carrinho' %}">Sacola</a> <!-- Link para o carrinho. -->
+      <a href="cadastro.html">Cadastro</a> <!-- Link para cadastro. -->
+    </div> <!-- Fecha os links úteis. -->
+    <div> <!-- Inicia o bloco de novidades. -->
+      <strong>Receba novidades e ofertas exclusivas!</strong> <!-- Apresenta o convite para cadastro. -->
+      <p><input type="email" placeholder="Seu e-mail" aria-label="Seu e-mail"> <button class="btn" type="button">Inscrever-se</button></p> <!-- Cria um campo demonstrativo de newsletter. -->
+      <p class="muted">Instagram · TikTok · Pinterest · YouTube</p> <!-- Exibe os canais sociais como texto visual. -->
+    </div> <!-- Fecha o bloco de novidades. -->
+  </div> <!-- Fecha a grade do rodapé. -->
+</footer> <!-- Fecha o rodapé. -->
+</body> <!-- Fecha o conteúdo visível. -->
+</html> <!-- Fecha o documento HTML. -->
