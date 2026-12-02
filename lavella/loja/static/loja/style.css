@@ -1,0 +1,478 @@
+/* Define a paleta principal da Lavella com as cores do documento. */
+:root { /* Cria variáveis reutilizáveis para manter a identidade visual. */
+  --bege: #FDEDCF; /* Usa o bege principal para fundos claros e acolhedores. */
+  --roxo: #7F57A2; /* Usa o roxo principal para títulos e destaques. */
+  --roxo-escuro: #341B5D; /* Usa o roxo-escuro para contraste e ações principais. */
+  --branco: #FFFFFF; /* Define o branco para áreas de alto contraste. */
+  --cinza-1: #E6E6E6; /* Define um cinza claro da escala de cinza do projeto. */
+  --cinza-2: #CCCCCC; /* Define um cinza intermediário da escala de cinza. */
+  --cinza-3: #666666; /* Define um cinza para textos secundários. */
+  --sucesso: #81B703; /* Define a cor semântica de sucesso. */
+  --info: #00B4C1; /* Define a cor semântica de informação. */
+  --atencao: #D68617; /* Define a cor semântica de atenção. */
+  --erro: #E22F4A; /* Define a cor semântica de erro. */
+  --sombra: 0 12px 35px rgba(52, 27, 93, .12); /* Cria sombras suaves para cartões. */
+  --raio: 18px; /* Padroniza o arredondamento dos componentes. */
+} /* Fecha as variáveis globais. */
+
+/* Importa as fontes escolhidas na documentação visual do projeto. */
+@import url('https://fonts.googleapis.com/css2?family=Luxurious+Script&family=Noto+Sans+Nabataean&display=swap'); /* Carrega Luxurious Script e Noto Sans Nabataean. */
+
+/* Faz o navegador calcular tamanhos de forma previsível. */
+* { box-sizing: border-box; /* Inclui borda e preenchimento dentro das dimensões. */ }
+
+/* Remove margens padrão e define a tipografia base. */
+body { margin: 0; /* Remove a margem automática do navegador. */
+  background: var(--bege); /* Aplica o bege da identidade visual ao fundo. */
+  color: var(--roxo-escuro); /* Define o roxo-escuro como cor principal de texto. */
+  font-family: 'Noto Sans Nabataean', Arial, sans-serif; /* Usa a fonte de texto documentada. */
+  line-height: 1.55; /* Melhora a leitura dos textos. */
+} /* Fecha o estilo do corpo. */
+
+/* Remove decoração dos links e preserva a cor da interface. */
+a { color: inherit; /* Faz os links herdarem a cor do elemento pai. */
+  text-decoration: none; /* Remove o sublinhado padrão. */ }
+
+/* Mantém imagens responsivas. */
+img { max-width: 100%; /* Impede que imagens ultrapassem seus contêineres. */
+  display: block; /* Remove espaços residuais de imagens inline. */ }
+
+/* Cria uma barra superior inspirada no topo da imagem de referência. */
+.topbar { background: var(--roxo-escuro); /* Usa o roxo-escuro no topo. */
+  color: var(--branco); /* Usa branco para manter contraste. */
+  padding: 8px 5vw; /* Cria espaçamento lateral e vertical. */
+  display: flex; /* Organiza os avisos em linha. */
+  justify-content: space-between; /* Distribui os avisos pela largura. */
+  gap: 20px; /* Mantém distância entre os avisos. */
+  font-size: .82rem; /* Mantém os avisos discretos. */ }
+
+/* Cria o cabeçalho principal. */
+header { background: rgba(253, 237, 207, .96); /* Mantém o cabeçalho claro e translúcido. */
+  border-bottom: 1px solid rgba(52, 27, 93, .12); /* Cria uma separação delicada. */
+  position: sticky; /* Mantém o cabeçalho visível durante a rolagem. */
+  top: 0; /* Fixa o cabeçalho no topo. */
+  z-index: 10; /* Mantém o cabeçalho acima do conteúdo. */ }
+
+/* Organiza o conteúdo interno do cabeçalho. */
+.nav { max-width: 1250px; /* Limita a largura para manter aparência de loja. */
+  margin: auto; /* Centraliza o cabeçalho. */
+  min-height: 76px; /* Dá altura semelhante à referência. */
+  padding: 0 24px; /* Adiciona respiro lateral. */
+  display: flex; /* Coloca logo, menu e ações em linha. */
+  align-items: center; /* Alinha os itens verticalmente. */
+  justify-content: space-between; /* Separa os grupos. */
+  gap: 20px; /* Mantém distância entre os grupos. */ }
+
+/* Estiliza a marca Lavella. */
+.logo { font-family: 'Luxurious Script', cursive; /* Usa a fonte de título definida no documento. */
+  font-size: 3rem; /* Cria uma marca visualmente forte. */
+  color: var(--roxo-escuro); /* Usa o roxo-escuro para a marca. */
+  line-height: 1; /* Reduz o espaço vertical da marca. */ }
+
+/* Exibe o subtítulo da marca. */
+.logo small { display: block; /* Coloca o texto abaixo do nome. */
+  font-family: 'Noto Sans Nabataean', Arial, sans-serif; /* Usa a fonte de texto. */
+  font-size: .62rem; /* Mantém o subtítulo delicado. */
+  letter-spacing: .45em; /* Cria o espaçamento sofisticado. */
+  text-align: center; /* Centraliza o subtítulo. */
+  margin-left: .45em; /* Compensa o espaçamento das letras. */ }
+
+/* Organiza os links do menu. */
+.menu { display: flex; /* Coloca os links lado a lado. */
+  gap: 28px; /* Cria espaço entre os itens. */
+  font-weight: 700; /* Destaca a navegação. */ }
+
+/* Cria o efeito de interação nos links. */
+.menu a:hover, .menu a.active { color: var(--roxo); /* Muda a cor ao passar o mouse ou indicar a página atual. */ }
+
+/* Organiza os ícones de ação. */
+.actions { display: flex; /* Coloca os botões em linha. */
+  gap: 10px; /* Separa os botões. */
+  align-items: center; /* Centraliza os botões verticalmente. */ }
+
+/* Estiliza os botões de ícone. */
+.icon-btn { width: 42px; /* Define uma área confortável de toque. */
+  height: 42px; /* Mantém o botão circular. */
+  border: 1px solid rgba(52, 27, 93, .25); /* Cria uma borda delicada. */
+  border-radius: 50%; /* Deixa o botão circular. */
+  background: transparent; /* Mantém o fundo leve. */
+  color: var(--roxo-escuro); /* Define a cor dos ícones. */
+  display: grid; /* Permite centralizar o conteúdo. */
+  place-items: center; /* Centraliza o símbolo. */
+  font-size: 1.1rem; /* Define o tamanho do símbolo. */ }
+
+/* Cria o contador da sacola. */
+.badge { background: var(--roxo-escuro); /* Destaca o número do carrinho. */
+  color: var(--branco); /* Mantém o número legível. */
+  border-radius: 999px; /* Cria formato de pílula. */
+  padding: 2px 6px; /* Define o espaço interno. */
+  font-size: .7rem; /* Mantém o contador pequeno. */ }
+
+/* Cria o banner principal da página inicial. */
+.hero { max-width: 1250px; /* Mantém o banner alinhado ao conteúdo. */
+  margin: 22px auto 0; /* Cria espaço acima do banner. */
+  min-height: 430px; /* Mantém proporção semelhante ao destaque da referência. */
+  padding: 60px 7%; /* Cria espaço interno para o conteúdo. */
+  border-radius: 26px; /* Arredonda os cantos. */
+  overflow: hidden; /* Esconde elementos decorativos que ultrapassarem a área. */
+  position: relative; /* Permite posicionar os elementos decorativos. */
+  display: grid; /* Divide o banner em duas colunas. */
+  grid-template-columns: 1fr 1fr; /* Cria área de texto e área visual. */
+  align-items: center; /* Centraliza os elementos verticalmente. */
+  background: linear-gradient(120deg, #FDEDCF 0%, #f6e1e4 55%, #d9c9e7 100%); /* Cria o degradê pastel da referência. */
+  box-shadow: var(--sombra); /* Aplica profundidade suave. */ }
+
+/* Cria formas decorativas orgânicas no banner. */
+.hero::before { content: ""; /* Insere um elemento decorativo vazio. */
+  position: absolute; /* Posiciona a forma livremente. */
+  width: 300px; /* Define o tamanho da forma. */
+  height: 300px; /* Mantém a forma aproximadamente circular. */
+  border-radius: 48% 52% 65% 35%; /* Deixa a forma orgânica. */
+  background: rgba(127, 87, 162, .18); /* Usa o roxo com transparência. */
+  top: -150px; /* Faz a forma sair parcialmente da área. */
+  left: -100px; /* Posiciona a forma no canto. */ }
+
+/* Cria a área visual que representa a modelo da referência sem depender de imagens externas. */
+.hero-visual { min-height: 310px; /* Reserva espaço para o elemento visual. */
+  border-radius: 48% 52% 35% 65%; /* Cria uma composição orgânica. */
+  background: radial-gradient(circle at 50% 35%, #fff7f0 0 12%, transparent 13%), linear-gradient(135deg, #e4c9cf, #c9b0d5 60%, #9f7bb6); /* Cria um visual de editorial de joias. */
+  position: relative; /* Permite posicionar a joia. */
+  display: grid; /* Centraliza a joia. */
+  place-items: center; /* Centraliza o conteúdo visual. */ }
+
+/* Desenha um pingente estilizado usando CSS. */
+.hero-visual::after { content: "✦"; /* Usa uma estrela para representar brilho. */
+  display: none;
+  font-size: 9rem; /* Cria um elemento visual grande. */
+  color: #fff5d9; /* Usa uma cor clara de joia. */
+  text-shadow: 0 8px 30px rgba(52, 27, 93, .25); /* Cria brilho e profundidade. */ }
+
+/* Define o título principal. */
+.hero h1 { font-family: 'Luxurious Script', cursive; /* Usa a tipografia de título documentada. */
+  font-size: clamp(4rem, 9vw, 7rem); /* Adapta o tamanho à tela. */
+  margin: 0; /* Remove margem padrão. */
+  color: var(--roxo-escuro); /* Usa o roxo-escuro para destaque. */
+  line-height: .9; /* Deixa o título compacto. */ }
+
+/* Define o subtítulo do hero. */
+.hero h2 { margin: 8px 0; /* Cria pequeno espaço ao redor do subtítulo. */
+  color: var(--roxo-escuro); /* Mantém a identidade visual. */
+  letter-spacing: .12em; /* Cria elegância no subtítulo. */
+  text-transform: uppercase; /* Destaca a palavra Joias. */ }
+
+/* Estiliza o texto de apoio do hero. */
+.hero p { max-width: 470px; /* Evita linhas muito longas. */
+  font-size: 1.05rem; /* Mantém boa legibilidade. */ }
+
+/* Cria o botão principal. */
+.btn { display: inline-flex; /* Permite alinhar texto e ícone. */
+  align-items: center; /* Centraliza verticalmente. */
+  justify-content: center; /* Centraliza horizontalmente. */
+  gap: 8px; /* Cria espaço entre os elementos. */
+  padding: 13px 24px; /* Define a área clicável. */
+  border: 0; /* Remove borda padrão. */
+  border-radius: 999px; /* Cria o formato de pílula da referência. */
+  background: var(--roxo-escuro); /* Usa o roxo-escuro como ação principal. */
+  color: var(--branco); /* Mantém o texto legível. */
+  font-weight: 800; /* Destaca o CTA. */
+  cursor: pointer; /* Indica que o elemento é clicável. */
+  transition: transform .2s ease, box-shadow .2s ease; /* Suaviza a interação. */ }
+
+/* Cria o efeito hover dos botões. */
+.btn:hover { transform: translateY(-2px); /* Eleva levemente o botão. */
+  box-shadow: 0 10px 22px rgba(52, 27, 93, .22); /* Aumenta a profundidade no hover. */ }
+
+/* Cria uma versão clara do botão. */
+.btn.light { background: var(--branco); /* Usa branco para ações secundárias. */
+  color: var(--roxo-escuro); /* Mantém o contraste. */ }
+
+/* Cria uma faixa de benefícios semelhante à imagem. */
+.benefits { max-width: 1100px; /* Limita a largura da faixa. */
+  margin: 0 auto; /* Centraliza a faixa. */
+  transform: translateY(-18px); /* Aproxima a faixa do hero. */
+  background: var(--bege); /* Mantém a continuidade do fundo. */
+  border: 1px solid rgba(52, 27, 93, .15); /* Cria uma borda discreta. */
+  border-radius: 999px; /* Cria a forma alongada. */
+  display: grid; /* Organiza os benefícios em colunas. */
+  grid-template-columns: repeat(4, 1fr); /* Cria quatro blocos iguais. */
+  padding: 12px; /* Cria espaço interno. */
+  box-shadow: 0 8px 25px rgba(52, 27, 93, .08); /* Dá destaque à faixa. */ }
+
+/* Estiliza cada benefício. */
+.benefit { display: flex; /* Coloca ícone e texto em linha. */
+  align-items: center; /* Centraliza verticalmente. */
+  justify-content: center; /* Centraliza horizontalmente. */
+  gap: 10px; /* Separa o ícone do texto. */
+  border-right: 1px solid rgba(52, 27, 93, .15); /* Cria separação entre benefícios. */
+  font-size: .85rem; /* Mantém o texto compacto. */
+  font-weight: 700; /* Destaca os benefícios. */ }
+
+/* Remove a borda do último benefício. */
+.benefit:last-child { border-right: 0; /* Evita uma linha desnecessária na extremidade. */ }
+
+/* Define o contêiner padrão das seções. */
+.section { max-width: 1100px; /* Mantém o conteúdo centralizado. */
+  margin: 38px auto; /* Cria espaço entre seções. */
+  padding: 0 20px; /* Mantém respiro em telas menores. */ }
+
+/* Estiliza títulos de seção. */
+.section-title { text-align: center; /* Centraliza os títulos. */
+  font-family: 'Luxurious Script', cursive; /* Usa a fonte decorativa. */
+  font-size: 3.2rem; /* Cria destaque visual. */
+  color: var(--roxo); /* Usa o roxo principal. */
+  margin: 10px 0 25px; /* Controla o espaçamento. */ }
+
+/* Cria o grid das categorias. */
+.categories { display: grid; /* Organiza categorias em grade. */
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); /* Centraliza as categorias sem deixar colunas vazias nas laterais. */
+  justify-items: center; /* Alinha cada imagem ao centro de sua coluna. */
+  max-width: 900px; /* Mantém o conjunto de imagens centralizado na página. */
+  margin: 0 auto; /* Centraliza a grade dentro da seção. */
+  gap: 20px; /* Separa os círculos. */ }
+
+/* Estiliza cada categoria. */
+.category { text-align: center; /* Centraliza o nome da categoria. */
+  font-weight: 800; /* Destaca o nome. */ }
+
+/* Cria o círculo visual de cada categoria. */
+.category-circle { width: 135px; /* Define o diâmetro. */
+  height: 135px; /* Mantém o círculo. */
+  margin: auto; /* Centraliza o círculo. */
+  border-radius: 50%; /* Deixa a forma circular. */
+  background: linear-gradient(145deg, #ead6db, #d2bdd5); /* Cria um fundo pastel. */
+  display: grid; /* Centraliza o símbolo. */
+  place-items: center; /* Centraliza o símbolo. */
+  font-size: 3rem; /* Cria um ícone visual. */
+  box-shadow: inset 0 0 0 1px rgba(52, 27, 93, .1); /* Cria acabamento delicado. */ }
+
+/* Cria o grid de produtos. */
+.products { display: grid; /* Organiza os produtos em grade. */
+  grid-template-columns: repeat(4, 1fr); /* Exibe quatro produtos em desktop. */
+  gap: 20px; /* Separa os cartões. */ }
+
+/* Estiliza os cartões de produto. */
+.card { background: rgba(255,255,255,.5); /* Usa fundo claro translúcido. */
+  border: 1px solid rgba(52, 27, 93, .13); /* Define borda delicada. */
+  border-radius: var(--raio); /* Arredonda os cantos. */
+  overflow: hidden; /* Mantém a imagem dentro do cartão. */
+  box-shadow: 0 7px 22px rgba(52, 27, 93, .07); /* Cria profundidade leve. */
+  transition: transform .2s ease; /* Suaviza o hover. */ }
+
+/* Eleva o cartão ao passar o mouse. */
+.card:hover { transform: translateY(-5px); /* Cria sensação de interação. */ }
+
+/* Cria a área visual dos produtos. */
+.product-art { height: 190px; /* Define altura consistente. */
+  display: grid; /* Centraliza o símbolo. */
+  place-items: center; /* Centraliza a joia. */
+  background: linear-gradient(135deg, #f7e4df, #d8c4dd); /* Cria fundo pastel semelhante à referência. */
+  font-size: 4rem; /* Destaca o símbolo. */ }
+
+/* Define o conteúdo interno dos cartões. */
+.card-body { padding: 15px; /* Cria espaço interno. */ }
+
+/* Estiliza o nome do produto. */
+.card h3 { margin: 0 0 5px; /* Controla o espaçamento. */
+  font-size: 1rem; /* Mantém título compacto. */ }
+
+/* Estiliza os preços. */
+.price { color: var(--roxo-escuro); /* Usa o roxo-escuro no preço. */
+  font-weight: 900; /* Destaca o preço. */
+  font-size: 1.05rem; /* Aumenta o preço. */ }
+
+/* Cria uma área de formulário ou checkout. */
+.panel { max-width: 900px; /* Limita a largura para leitura confortável. */
+  margin: 40px auto; /* Centraliza o painel. */
+  padding: 30px; /* Cria espaço interno. */
+  background: rgba(255,255,255,.55); /* Mantém o visual suave. */
+  border: 1px solid rgba(52,27,93,.12); /* Cria borda discreta. */
+  border-radius: 22px; /* Arredonda o painel. */
+  box-shadow: var(--sombra); /* Cria profundidade. */ }
+
+/* Organiza campos em duas colunas. */
+.form-grid { display: grid; /* Cria uma grade de formulário. */
+  grid-template-columns: repeat(2, 1fr); /* Cria duas colunas no desktop. */
+  gap: 18px; /* Separa os campos. */ }
+
+/* Permite que um campo ocupe toda a largura. */
+.full { grid-column: 1 / -1; /* Faz o campo atravessar as colunas. */ }
+
+/* Estiliza labels. */
+label { display: block; /* Coloca o label acima do campo. */
+  font-weight: 800; /* Destaca a descrição. */
+  margin-bottom: 6px; /* Cria espaço antes do input. */ }
+
+/* Estiliza campos de formulário. */
+input, select { width: 100%; /* Faz o campo ocupar a coluna. */
+  padding: 13px 14px; /* Cria área confortável para digitação. */
+  border: 1px solid rgba(52,27,93,.22); /* Cria borda delicada. */
+  border-radius: 12px; /* Arredonda os campos. */
+  background: #fffaf6; /* Mantém o campo claro. */
+  color: var(--roxo-escuro); /* Usa a identidade visual no texto. */
+  font: inherit; /* Mantém a fonte do projeto. */ }
+
+/* Cria uma área de resumo de compra. */
+.summary { display: grid; /* Organiza o resumo. */
+  gap: 10px; /* Separa as linhas. */
+  margin: 20px 0; /* Cria espaço vertical. */ }
+
+/* Cria uma linha do resumo. */
+.summary-row { display: flex; /* Coloca descrição e valor em linha. */
+  justify-content: space-between; /* Encosta cada item em uma extremidade. */
+  gap: 20px; /* Mantém espaço entre os itens. */
+  padding: 10px 0; /* Cria respiro vertical. */
+  border-bottom: 1px dashed rgba(52,27,93,.2); /* Separa os itens de forma delicada. */ }
+
+/* Destaca o total. */
+.total { font-size: 1.25rem; /* Aumenta o tamanho. */
+  font-weight: 900; /* Destaca o total. */
+  color: var(--roxo-escuro); /* Usa o roxo-escuro. */ }
+
+/* Cria a tela final de agradecimento. */
+.thanks { min-height: 65vh; /* Ocupa grande parte da tela. */
+  display: grid; /* Centraliza o conteúdo. */
+  place-items: center; /* Centraliza horizontal e verticalmente. */
+  text-align: center; /* Centraliza o texto. */
+  padding: 40px 20px; /* Mantém respiro em telas menores. */ }
+
+/* Estiliza o título final. */
+.thanks h1 { font-family: 'Luxurious Script', cursive; /* Usa a fonte principal. */
+  font-size: clamp(5rem, 12vw, 9rem); /* Cria grande impacto visual. */
+  color: var(--roxo); /* Usa o roxo principal. */
+  margin: 0; /* Remove margem padrão. */ }
+
+/* Cria o rodapé ondulado visualmente. */
+footer { margin-top: 60px; /* Cria espaço antes do rodapé. */
+  background: var(--roxo-escuro); /* Usa o roxo-escuro da marca. */
+  color: var(--branco); /* Mantém contraste. */
+  padding: 45px 6vw; /* Cria espaço interno. */
+  border-radius: 50% 50% 0 0 / 12% 12% 0 0; /* Simula a onda da referência. */ }
+
+/* Organiza o conteúdo do rodapé. */
+.footer-grid { max-width: 1100px; /* Limita a largura. */
+  margin: auto; /* Centraliza o conteúdo. */
+  display: grid; /* Organiza as colunas. */
+  grid-template-columns: 1.2fr 1fr 1fr; /* Define proporções. */
+  gap: 30px; /* Separa os blocos. */ }
+
+/* Estiliza a marca no rodapé. */
+.footer-logo { font-family: 'Luxurious Script', cursive; /* Mantém a identidade tipográfica. */
+  font-size: 3rem; /* Destaca a marca. */ }
+
+/* Organiza links e informações do rodapé. */
+.footer-links { display: grid; /* Empilha os links. */
+  gap: 7px; /* Cria espaçamento compacto. */ }
+
+/* Define a aparência de pequenos textos de apoio. */
+.muted { color: rgba(255,255,255,.75); /* Reduz o destaque de informações secundárias. */ }
+
+/* Cria um aviso semântico de sucesso. */
+.success { color: var(--sucesso); /* Usa a cor de sucesso documentada. */
+  font-weight: 800; /* Destaca a mensagem. */ }
+
+/* Cria um aviso semântico de informação. */
+.info { color: var(--info); /* Usa a cor informativa documentada. */
+  font-weight: 800; /* Destaca a mensagem. */ }
+
+/* Cria um aviso semântico de atenção. */
+.warning { color: var(--atencao); /* Usa a cor de atenção documentada. */
+  font-weight: 800; /* Destaca a mensagem. */ }
+
+/* Adapta a interface para telas médias. */
+@media (max-width: 900px) { /* Inicia o ajuste para tablets. */
+  .hero { grid-template-columns: 1fr; /* Coloca texto e visual em uma coluna. */ }
+  .hero-visual { min-height: 230px; /* Reduz o visual em telas menores. */ }
+  .products { grid-template-columns: repeat(2, 1fr); /* Mostra dois produtos por linha. */ }
+  .categories { grid-template-columns: repeat(3, 1fr); /* Mostra três categorias por linha. */ }
+  .benefits { grid-template-columns: repeat(2, 1fr); border-radius: 20px; /* Adapta a faixa de benefícios. */ }
+  .benefit:nth-child(2) { border-right: 0; /* Remove a borda do segundo bloco. */ }
+  .footer-grid { grid-template-columns: 1fr 1fr; /* Reduz as colunas do rodapé. */ }
+} /* Fecha o ajuste de tablets. */
+
+/* Adapta a interface para celulares. */
+@media (max-width: 650px) { /* Inicia o ajuste para smartphones. */
+  .topbar { display: none; /* Esconde a barra superior para economizar espaço. */ }
+  .nav { min-height: 68px; padding: 0 14px; /* Reduz o cabeçalho. */ }
+  .logo { font-size: 2.4rem; /* Reduz o tamanho da marca. */ }
+  .menu { display: none; /* Esconde o menu horizontal em telas pequenas. */ }
+  .hero { margin: 12px; padding: 40px 25px; min-height: 600px; /* Ajusta o banner ao celular. */ }
+  .hero h1 { font-size: 5rem; /* Mantém destaque no celular. */ }
+  .categories { grid-template-columns: repeat(2, 1fr); /* Mostra duas categorias por linha. */ }
+  .category-circle { width: 110px; height: 110px; /* Reduz os círculos. */ }
+  .products { grid-template-columns: 1fr; /* Exibe um produto por linha. */ }
+  .benefits { margin: 10px 12px; transform: none; grid-template-columns: 1fr; /* Empilha os benefícios. */ }
+  .benefit { border-right: 0; border-bottom: 1px solid rgba(52,27,93,.15); padding: 8px; /* Cria separações verticais. */ }
+  .benefit:last-child { border-bottom: 0; /* Remove a última borda. */ }
+  .form-grid { grid-template-columns: 1fr; /* Empilha os campos. */ }
+  .full { grid-column: auto; /* Retorna campos ao fluxo normal. */ }
+  .footer-grid { grid-template-columns: 1fr; /* Empilha o rodapé. */ }
+} /* Fecha o ajuste de smartphones. */
+
+/* Ajusta o logotipo real para caber no cabeçalho. */
+.logo img { width: 190px; /* Define a largura visual do logotipo. */
+  height: auto; /* Mantém a proporção original da imagem. */
+  display: block; /* Evita espaços extras ao redor da imagem. */ }
+
+/* Faz a imagem principal ocupar a área visual do hero. */
+.hero-visual img { width: 100%; /* Faz a imagem preencher a coluna. */
+  height: 100%; /* Faz a imagem acompanhar a altura disponível. */
+  min-height: 310px; /* Mantém uma altura mínima semelhante à referência. */
+  object-fit: cover; /* Recorta a imagem sem distorcer a modelo. */
+  object-position: center; /* Centraliza o enquadramento da imagem. */
+  border-radius: inherit; /* Mantém os cantos arredondados do contêiner. */
+  display: block; /* Remove espaço em linha da imagem. */ }
+
+/* Faz as imagens das categorias preencherem os círculos. */
+.category-circle img { width: 100%; /* Usa toda a largura do círculo. */
+  height: 100%; /* Usa toda a altura do círculo. */
+  object-fit: cover; /* Mantém as joias proporcionais. */
+  border-radius: 50%; /* Mantém o formato circular. */
+  display: block; /* Remove espaço extra da imagem. */ }
+
+/* Faz as imagens dos produtos preencherem a área de destaque. */
+.product-art img { width: 100%; /* Usa toda a largura disponível. */
+  height: 100%; /* Usa toda a altura disponível. */
+  min-height: 150px; /* Garante uma área visual confortável. */
+  object-fit: cover; /* Mantém o produto sem deformação. */
+  object-position: center; /* Centraliza a joia no cartão. */
+  display: block; /* Remove espaço extra da imagem. */ }
+
+.card-body form { margin-top: 12px; }
+
+.cart-item-details { display: flex; align-items: center; gap: 12px; }
+.cart-item-details img { width: 64px; height: 64px; object-fit: contain; border-radius: 10px; }
+.cart-item-details small { display: block; color: var(--cinza-3); }
+.cart-item-actions { display: flex; align-items: center; gap: 8px; }
+.cart-item-actions .btn { padding: 8px 14px; }
+.cart-item-actions form { margin: 0; }
+.summary-row.cart-item { flex-wrap: wrap; }
+
+@media (max-width: 600px) {
+  .summary-row.cart-item { align-items: flex-start; }
+  .cart-item-details { flex: 1 1 100%; }
+}
+
+/* Organiza os produtos exibidos dentro da sacola. */
+.cart-items { display: grid; /* Cria uma lista vertical de itens. */
+  gap: 14px; /* Separa os produtos. */
+  margin-bottom: 22px; /* Cria espaço antes do resumo. */ }
+
+/* Cria o cartão visual de cada item da sacola. */
+.cart-item { display: flex; /* Coloca imagem e informações lado a lado. */
+  align-items: center; /* Centraliza os elementos verticalmente. */
+  gap: 16px; /* Separa a imagem das informações. */
+  padding: 12px; /* Cria espaço interno. */
+  border: 1px solid rgba(52, 27, 93, .12); /* Cria uma borda delicada. */
+  border-radius: 18px; /* Arredonda os cantos do cartão. */
+  background: rgba(253, 237, 207, .45); /* Mantém a identidade bege da Lavella. */ }
+
+/* Define o tamanho da miniatura dos produtos do carrinho. */
+.cart-item img { width: 120px; /* Define a largura da miniatura. */
+  height: 76px; /* Define a altura da miniatura. */
+  object-fit: cover; /* Mantém a proporção da imagem. */
+  border-radius: 12px; /* Arredonda a miniatura. */ }
+
+/* Organiza nome e preço do item da sacola. */
+.cart-item div { display: flex; /* Organiza as informações. */
+  flex-direction: column; /* Coloca nome acima do preço. */
+  gap: 5px; /* Cria pequeno espaço entre as linhas. */ }
