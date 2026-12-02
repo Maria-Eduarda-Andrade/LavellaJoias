@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obrigada | Lavella Joias</title>
+  <link rel="stylesheet" href="{% static 'loja/style.css' %}">
+</head>
+<body>
+  <div class="topbar"><span>🚚 Frete grátis para todo o Brasil ✦</span><span>Joias que realçam o seu brilho ✦</span><span>🔒 Pagamento seguro</span></div>
+  <header><nav class="nav">
+    <a class="logo" href="{% url 'inicio' %}"><img src="{% static 'loja/img/logo.png' %}" alt="Lavella Joias"></a>
+    <div class="menu"><a href="{% url 'inicio' %}">Início</a><a href="{% url 'catalogo' %}">Loja</a></div>
+  </nav></header>
+  <main class="thanks">
+    <section>
+      <div style="font-size:4rem;">✦ ♡ ✦</div>
+      <h1>Obrigada!</h1>
+      <p class="success">Seu pedido foi recebido com sucesso.</p>
+      <p>Esperamos que sua nova joia deixe cada momento ainda mais especial.</p>
+      <a class="btn" href="{% url 'inicio' %}">Voltar para o início</a>
+    </section>
+  </main>
+</body>
+</html>

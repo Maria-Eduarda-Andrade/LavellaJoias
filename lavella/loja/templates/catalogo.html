@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogo | Lavella Joias</title>
+  <link rel="stylesheet" href="{% static 'loja/style.css' %}">
+</head>
+<body>
+  <div class="topbar">
+    <span>🚚 Frete gratis para todo o Brasil ✦</span>
+    <span>Joias que realçam o seu brilho ✦</span>
+    <span>🔒 Pagamento seguro</span>
+  </div>
+  <header>
+    <nav class="nav">
+      <a class="logo" href="{% url 'inicio' %}"><img src="{% static 'loja/img/logo.png' %}" alt="Lavella Joias"></a>
+      <div class="menu">
+        <a href="{% url 'inicio' %}">Início</a>
+        <a class="active" href="{% url 'catalogo' %}">Loja</a>
+        <a href="{% url 'inicio' %}#sobre">Sobre nós</a>
+        <a href="{% url 'inicio' %}#contato">Contato</a>
+      </div>
+      <div class="actions">
+        <a class="icon-btn" href="{% url 'carrinho' %}" aria-label="Sacola">🛍</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="section">
+      <h1 class="section-title">Nossa coleção ✦</h1>
+      <p style="text-align:center;">Escolha sua joia favorita e continue para a sacola.</p>
+      <div class="products">
+          {% for product in products %}
+          <article class="card">
+            <div class="product-art"><img src="{% static 'loja/img/' %}{{ product.image }}" alt="{{ product.name }}"></div>
+            <div class="card-body">
+              <h3>{{ product.name }}</h3>
+              <span class="price">R$ {{ product.price_display }}</span>
+              <form method="post" action="{% url 'carrinho' %}">
+                {% csrf_token %}
+                <input type="hidden" name="product_id" value="{{ product.id }}">
+                <button class="btn" type="submit" name="action" value="add">Adicionar à sacola</button>
+              </form>
+            </div>
+          </article>
+          {% endfor %}
+      </div>
+    </section>
+  </main>
+  <footer id="contato">
+    <div class="footer-grid">
+      <div><div class="footer-logo">Lavella</div><div>JOIAS</div><p class="muted">Beleza, elegância e sofisticação em cada detalhe.</p></div>
+      <div class="footer-links"><strong>Atendimento</strong><a href="{% url 'inicio' %}">Início</a><a href="{% url 'catalogo' %}">Catálogo</a><a href="{% url 'carrinho' %}">Sacola</a></div>
+      <div><strong>Receba novidades e ofertas exclusivas!</strong><p><input type="email" placeholder="Seu e-mail" aria-label="Seu e-mail"> <button class="btn" type="button">Inscrever-se</button></p></div>
+    </div>
+  </footer>
+</body>
+</html>
